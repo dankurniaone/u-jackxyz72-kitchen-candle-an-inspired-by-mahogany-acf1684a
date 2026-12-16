@@ -1,19 +1,37 @@
+"""Kitchen Candle r2: inspired-by Mahogany Teakwood recipe, gram-exact."""
+
 import os
 
-ENTRY = """Mahogany Teakwood, kitchen version. My own blend from the public notes.
+TEXT = (
+    "Mahogany Teakwood, kitchen version (inspired-by, not proprietary). "
+    "One 220 ml jar: 180 g soy wax flakes, 18 g fragrance oil total "
+    "(10% load): 8 g mahogany/teakwood oil, 5 g dark oak or cedar oil, "
+    "3 g lavender oil, 2 g vanilla or amber oil to round the woods. "
+    "Wick: CD 12 or ECO 10 cotton for a 70 mm jar; one size up at 80 mm. "
+    "1. Stick the wick dead-center. Melt wax in a jug in a water bath "
+    "to 75 C / 167 F, never over direct heat. "
+    "2. Off the heat, cool to 60 C / 140 F, add the 18 g oils, stir "
+    "2 full minutes so the frosted lavender survives. "
+    "3. Pour at 55 C / 131 F down the jar's side, tap 10 times, center "
+    "the wick with a clothespin. "
+    "4. Cure 7 days minimum, 14 for full throw; woods deepen, lavender "
+    "stops smelling soapy. "
+    "Sinkhole by the wick? Poke 4 holes, top up with melted wax, "
+    "heat-gun the surface 10 seconds. "
+    "Safety: burn on a heatproof plate, trim wick to 5 mm before every "
+    "light, stop after 4 hours or at 12 mm wax left; never leave it alone."
+)
 
-One 220 ml jar, 198 g filled: 180 g soy container wax, 18 g fragrance oil (10% of wax weight), CD-12 wick for a 75 mm jar. Plus scale and thermometer.
-Blend: 7 g rich mahogany, 6 g black teakwood, 3.5 g dark oak, 1.5 g frosted lavender. Total 18 g. Woods lead; lavender is a cold edge, then steps back.
 
-1. Warm and dry the jar. Stick the wick tab in the centre, wick held straight by a pencil across the rim.
-2. Melt the wax in a jug in simmering water to 75C. Stir until clear, off the heat.
-3. At 65C add all the fragrance. Stir slowly 2 minutes so it binds instead of pooling.
-4. At 57C pour slowly down the jar wall, keeping a spoonful back. Tap once for bubbles. Fill any dip by the wick with that spoonful, remelted.
-5. Lid after 24 hours. Cure 10 days before lighting; soy lit early throws thin.
+def main():
+    assert 1 <= len(TEXT) <= 1000, len(TEXT)
+    assert "\n" not in TEXT and "  " not in TEXT
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(TEXT)
+    print(f"wrote entry.txt ({len(TEXT)} chars)")
 
-Safety: trim the wick to 5 mm before every burn, or it mushrooms and soots the glass.
-"""
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(ENTRY)
+if __name__ == "__main__":
+    main()
